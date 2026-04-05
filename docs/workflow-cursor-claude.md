@@ -19,7 +19,7 @@
 
 В каждом `.mdc` в начале YAML: `description`, `globs` (к каким файлам правило применяется в Cursor), иногда `alwaysApply`.
 
-**Не давайте агенту только ссылку на GitHub** с задачей «изучи репозиторий и примени к плагину» — см. **[`safe-agent-existing-plugin.md`](safe-agent-existing-plugin.md)**.
+**Не давайте агенту только ссылку на GitHub** с задачей «изучи репозиторий и примени к плагину» — см. **[`safe-agent-existing-plugin.md`](safe-agent-existing-plugin.md)**. Готовый **универсальный промпт** для любого плагина — **[`universal-refactor-playbook.md`](universal-refactor-playbook.md)**.
 
 ---
 

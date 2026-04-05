@@ -4,6 +4,8 @@
 
 Если агент **откатил FigUI3** на нативные кнопки из‑за «конфликта с iframe» — это **не автоматически** соответствие стандартам: целевой вариант — **`fig-*`**. Исключение только по согласованию с командой и с записью в README плагина; см. [`docs/figui3-iframe-troubleshooting.md`](docs/figui3-iframe-troubleshooting.md).
 
+**Рефакторинг любого плагина без сложных промптов:** готовый текст для Cursor — [`docs/universal-refactor-playbook.md`](docs/universal-refactor-playbook.md).
+
 Полная инструкция по репозиторию, чеклист для коллег и **рефакторинг существующих плагинов** — в [`README.md`](README.md).
 
 **Как работать с ИИ (Cursor / Claude), настройки и промпты для нетехнических коллег** — в [`docs/workflow-cursor-claude.md`](docs/workflow-cursor-claude.md).

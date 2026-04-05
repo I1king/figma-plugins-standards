@@ -22,6 +22,7 @@
 | `examples/plugin-ui-react/` | React + Vite + FigUI3 — тот же стек, для продакшен-подхода. |
 | [`docs/workflow-cursor-claude.md`](docs/workflow-cursor-claude.md) | **Cursor и Claude:** куда нажимать, что открыть, как задавать агенту задачи, что положить в проект плагина (для нетехнических коллег). |
 | [`docs/safe-agent-existing-plugin.md`](docs/safe-agent-existing-plugin.md) | **Почему нельзя «ссылкой на репо» переписать весь плагин** и как откатиться. |
+| [`docs/universal-refactor-playbook.md`](docs/universal-refactor-playbook.md) | **Универсальный промпт и план по шагам** — коллегам не нужно писать техничные запросы вручную. |
 | [`figma-links.local.md.example`](figma-links.local.md.example) | Опционально: доп. ссылки в **`figma-links.local.md`** (не в git). Публичный макет команды — [Example в Figma](https://www.figma.com/design/m7hH17zn14IXaAkco4exaH/Example?node-id=1-908). |
 
 ## Что передать коллегам (чеклист)
