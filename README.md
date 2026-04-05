@@ -2,18 +2,26 @@
 
 Репозиторий-**эталон**: правила для Cursor, договорённости и **рабочие примеры** интерфейса плагинов на [FigUI3](https://github.com/rogie/figui3). Его можно клонировать как основу или копировать отдельные части в проекты плагинов.
 
+### Уже есть рабочий плагин — не ломайте его агентом
+
+**Не** кидайте в чат Cursor **одну ссылку** на этот репо с задачей «изучи и примени ко всему проекту» — агент может переписать **`manifest.json`**, **`package.json`** и получить конфликты библиотек; плагин перестанет запускаться.
+
+**Делайте так:** откройте **папку плагина** в Cursor → скопируйте в неё **`/.cursor`** из стандартов → пишите **узкие** задачи («замени кнопки на экране X на FigUI3, **не меняй** манифест»). Подробнее: **[`docs/safe-agent-existing-plugin.md`](docs/safe-agent-existing-plugin.md)**. В правилах репозитория есть **`.cursor/rules/figma-plugin-agent-safety.mdc`** (`alwaysApply: true`), чтобы агент сдерживался.
+
 ## Что здесь лежит
 
 | Путь | Назначение |
 |------|------------|
-| `.cursor/rules/*.mdc` | Правила агента: FigUI3, оболочка окна, навигация, иконки. **Скопируйте папку `.cursor` в корень репозитория плагина**, чтобы Cursor подсказывал тот же стиль. |
+| `.cursor/rules/*.mdc` | Правила агента: FigUI3, оболочка окна, навигация, иконки, **безопасность при правках** (`figma-plugin-agent-safety.mdc`). **Скопируйте папку `.cursor` в корень репозитория плагина**, чтобы Cursor подсказывал тот же стиль. |
 | `AGENTS.md` | Краткая памятка для людей и для ИИ (можно дублировать в другие инструменты). |
 | `examples/ui-window-sizes.json` | Ориентиры **width/height** для **`figma.showUI`** (не для подстановки в `manifest.json`). |
 | [`docs/figma-manifest.md`](docs/figma-manifest.md) | Почему манифест ругается, если подставить не тот JSON; как связаны manifest и размер окна. |
+| [`docs/figui3-iframe-troubleshooting.md`](docs/figui3-iframe-troubleshooting.md) | Если агент говорит «FigUI3 конфликтует с песочницей» и откатывает на `<button>` — что проверить и как считать исключение. |
 | `examples/manifest.example.json` | Минимальный **валидный** пример `manifest.json` для Figma. |
 | `examples/plugin-shell/` | Ванильный HTML + стек из трёх экранов, без сборщика. |
 | `examples/plugin-ui-react/` | React + Vite + FigUI3 — тот же стек, для продакшен-подхода. |
 | [`docs/workflow-cursor-claude.md`](docs/workflow-cursor-claude.md) | **Cursor и Claude:** куда нажимать, что открыть, как задавать агенту задачи, что положить в проект плагина (для нетехнических коллег). |
+| [`docs/safe-agent-existing-plugin.md`](docs/safe-agent-existing-plugin.md) | **Почему нельзя «ссылкой на репо» переписать весь плагин** и как откатиться. |
 | [`figma-links.local.md.example`](figma-links.local.md.example) | Опционально: доп. ссылки в **`figma-links.local.md`** (не в git). Публичный макет команды — [Example в Figma](https://www.figma.com/design/m7hH17zn14IXaAkco4exaH/Example?node-id=1-908). |
 
 ## Что передать коллегам (чеклист)

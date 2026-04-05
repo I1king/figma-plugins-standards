@@ -15,8 +15,11 @@
 | **`.cursor/rules/figma-plugin-shell-layout.mdc`** | Оболочка окна: flex, скролл, размеры S/M/L из макетов. |
 | **`.cursor/rules/figma-plugin-navigation.mdc`** | Стек экранов, назад, табы vs вложенность. |
 | **`.cursor/rules/figma-plugin-icons.mdc`** | Иконки: SVG, `currentColor`, `aria-label`. |
+| **`.cursor/rules/figma-plugin-agent-safety.mdc`** | **`alwaysApply: true`** — не переписывать чужой `manifest.json` и зависимости при «применении стандартов». |
 
 В каждом `.mdc` в начале YAML: `description`, `globs` (к каким файлам правило применяется в Cursor), иногда `alwaysApply`.
+
+**Не давайте агенту только ссылку на GitHub** с задачей «изучи репозиторий и примени к плагину» — см. **[`safe-agent-existing-plugin.md`](safe-agent-existing-plugin.md)**.
 
 ---
 
