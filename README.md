@@ -12,6 +12,7 @@
 | `examples/plugin-shell/` | Ванильный HTML + стек из трёх экранов, без сборщика. |
 | `examples/plugin-ui-react/` | React + Vite + FigUI3 — тот же стек, для продакшен-подхода. |
 | [`docs/workflow-cursor-claude.md`](docs/workflow-cursor-claude.md) | **Cursor и Claude:** куда нажимать, что открыть, как задавать агенту задачи, что положить в проект плагина (для нетехнических коллег). |
+| [`figma-links.local.md.example`](figma-links.local.md.example) | Опционально: доп. ссылки в **`figma-links.local.md`** (не в git). Публичный макет команды — [Example в Figma](https://www.figma.com/design/m7hH17zn14IXaAkco4exaH/Example?node-id=1-908). |
 
 ## Что передать коллегам (чеклист)
 
@@ -19,7 +20,7 @@
 2. **Коротко:** UI плагинов делаем на **FigUI3**; вложенные экраны — **стек** (примеры в `examples/`); размеры окна — из макета + `manifest-snippets.json`.
 3. **В Cursor:** открыть **папку проекта**, где лежит скопированный **`.cursor/rules/`** (или клонировать репо и работать из него). Правила из настроек «Rules, Skills, Subagents» должны **совпадать** с файлами `.mdc` в проекте — так агент стабильно следует договорённостям.
 4. **Не разработчикам:** достаточно открыть проект в Cursor и описывать задачу в чате; при необходимости приложить `AGENTS.md` в другой ИИ — смысл тот же.
-5. **Макеты в Figma:** [файл «Плагинаторная»](https://www.figma.com/design/1Gnnaq8BhHvfm4lT2JPv26/%D0%9F%D0%BB%D0%B0%D0%B3%D0%B8%D0%BD%D0%B0%D1%82%D0%BE%D1%80%D0%BD%D0%B0%D1%8F?node-id=947-514).
+5. **Макеты в Figma:** [Example — шаблоны размеров](https://www.figma.com/design/m7hH17zn14IXaAkco4exaH/Example?node-id=1-908); при необходимости — ещё ссылки в **`figma-links.local.md`** (см. `figma-links.local.md.example`).
 6. **Коллегам без опыта с IDE:** отдельная инструкция — **[`docs/workflow-cursor-claude.md`](docs/workflow-cursor-claude.md)** (Cursor, Claude.ai, промпты, чеклист папки `.cursor`).
 
 ## Новый плагин (рекомендуемый порядок)
