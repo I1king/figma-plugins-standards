@@ -94,7 +94,7 @@ UI плагинов Figma только на библиотеке FigUI3 (@rogiek
 
 Опционально для обсуждения кода:
 
-6. Фрагменты кода плагина: `manifest.json`, главный файл UI (`ui.tsx` / `index.html`).
+6. Фрагменты кода плагина: `manifest.json` (валидный по [доке Figma](https://www.figma.com/plugin-docs/manifest/)), main с `figma.showUI`, главный файл UI (`ui.tsx` / `index.html`). Размеры окна — не из произвольного JSON; см. `docs/figma-manifest.md`.
 
 **Если лимит на количество файлов:** соберите один файл **`team-rules-bundle.md`** — склейте вручную содержимое `AGENTS.md` и четырёх `.mdc` (без YAML-шапок `.mdc` или с ними — не критично) и загрузите **одним** документом.
 

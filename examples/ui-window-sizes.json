@@ -1,0 +1,9 @@
+{
+  "description": "Ориентиры размеров окна плагина (px) под макет Example. НЕ является manifest.json — не копировать вместо манифеста. Передавать в figma.showUI(__html__, { width, height }) в main/code.",
+  "sizes": {
+    "S": { "width": 252, "height": 164 },
+    "M": { "width": 268, "height": 242 },
+    "L": { "width": 640, "height": 242 },
+    "L_with_side_panels": { "width": 960, "height": 420 }
+  }
+}
