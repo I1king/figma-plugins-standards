@@ -1,0 +1,14 @@
+---
+description: Единый UI плагинов Figma на FigUI3 — импорты, компоненты, события
+globs: "**/*.{tsx,ts,jsx,js,html,vue,svelte}"
+alwaysApply: false
+---
+
+# FigUI3 — обязательные правила UI
+
+- **Источник правды:** [@rogieking/figui3](https://github.com/rogie/figui3). Для примитивов (кнопки, поля, слайдеры, табы, оверлеи) **не** использовать `@create-figma-plugin/ui`, Material, MUI и самописные «похожие» контролы.
+- **Подключение один раз** в корне UI (bootstrap): `import "@rogieking/figui3/fig.css"` и динамический `import("@rogieking/figui3/fig.js")` до первого рендера (избежать tree-shaking регистрации кастомных элементов).
+- **Разметка:** кастомные элементы `fig-*` (`fig-button`, `fig-field`, `fig-input-text`, …). В React для них использовать атрибут `class`, не `className`.
+- **Строки свойств (property panel):** по умолчанию `fig-field direction="horizontal"` + `<label>` + один основной контрол; для чисел/ползунков явно задавать `min`/`max`/`step`/`units` по [PropKit-паттернам](https://github.com/rogie/figui3/tree/main/skills/propkit).
+- **События:** слушать `input` (непрерывно) и `change` (фиксация); данные — `event.detail` где предусмотрено API компонента.
+- **Тема:** не задавать произвольные hex для фона/текста; опираться на переменные из `fig.css` / `color-scheme` (см. README FigUI3).

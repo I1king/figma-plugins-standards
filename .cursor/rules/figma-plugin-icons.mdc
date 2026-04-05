@@ -1,0 +1,13 @@
+---
+description: Иконки в UI плагина на FigUI3 — размер, цвет, вставка
+globs: "**/*.{tsx,ts,jsx,js,html,css,vue,svelte}"
+alwaysApply: false
+---
+
+# Иконки рядом с FigUI3
+
+- **Встроенные кнопки:** у `fig-button` с `icon` внутрь кладут **inline SVG** (см. [README FigUI3](https://github.com/rogie/figui3)); размер иконки обычно **16×16** (в тулбаре до **24×24**), одна смысловая иконка на кнопку.
+- **Цвет:** `stroke="currentColor"` / `fill="currentColor"` у SVG, чтобы наследовать `--figma-color-icon` и тему; не зашивать hex в path.
+- **Маски (как в демо FigUI3):** `<span class="fig-mask-icon" style="--icon: var(--icon-close)">` — только если в проекте уже подключены переменные иконок; иначе предпочтительны **явные SVG** для предсказуемости.
+- **Единый набор:** договориться в команде об одном источнике — [Figma Resources / plugin icons](https://www.figma.com/plugin-docs/ui-guidelines/) по сетке, или npm-пакет SVG (например `@phosphor-icons/core`), или свой `icons/` с **одинаковым viewBox** (0 0 24 24) и сжатием до 16px в кнопке.
+- **Доступность:** у icon-only кнопок обязателен **`aria-label`** (или визуальный текст рядом).
