@@ -14,10 +14,14 @@
 В манифесте **нет** полей `width` / `height` у UI — размер окна задаётся **в коде main** при вызове:
 
 ```ts
-figma.showUI(__html__, { width: 360, height: 210 })
+figma.showUI(__html__, {
+  width: 360,
+  height: 210,
+  themeColors: true,
+})
 ```
 
-(или эквивалент в вашем бандлере).
+`themeColors: true` рекомендуется для согласованных с редактором семантических CSS-переменных (см. [CSS variables](https://www.figma.com/plugin-docs/css-variables/)). Размеры — ориентиры в `examples/ui-window-sizes.json`; для узкого окна S с строкой статуса иногда нужна чуть большая **height** (~230–232px), см. `notes` в JSON.
 
 ## Откуда брать числа XS / S / M / L / XL
 

@@ -1,19 +1,45 @@
 ---
-description: Оболочка окна плагина — размеры XS/S/M/L/XL, скролл, padding, брендинг
+description: Оболочка окна — root/body/footer, пустое состояние, статус+брендинг, размеры, themeColors
 globs: "**/*.{tsx,ts,jsx,js,css,html}"
 alwaysApply: false
 ---
 
 # Оболочка UI плагина (единая вёрстка)
 
-- **Колонка на весь iframe:** корневой `.plugin-root` — `height: 100%`, `display: flex`, `flex-direction: column`, `min-height: 0`.
-- **Зоны:** (1) `.plugin-header` — `flex-shrink: 0`, высота 40px; (2) `.plugin-body` — `flex: 1`, `min-height: 0`, `overflow: auto`; (3) `.plugin-footer` с Primary/Secondary — `flex-shrink: 0`; (4) `.plugin-branding` — ссылка `banka-ui.dev`.
-- **Padding: НЕ дублировать!** `.plugin-body` имеет **`padding: 4px 0`** (без горизонтального). Компоненты `fig-field` содержат встроенный `padding: 4px 16px`. Элементы вне `fig-field` (кнопки, текст, разделители) оборачивать в **`.plugin-inset`** (`padding-left/right: 16px`), чтобы контент выровнялся по одной линии. **Не добавлять** двойной горизонтальный padding.
-- **fig-input-text на всю ширину:** в вертикальном `fig-field` добавить `fig-field:not([direction="horizontal"]) > fig-input-text { align-self: stretch; }` — иначе поле ввода не растягивается.
-- **Вертикальный ритм:** `.plugin-stack` — `display: flex; flex-direction: column; gap: var(--spacer-1, 4px)`. Не использовать `margin-top` «на глаз».
-- **Шапка:** `.plugin-header` — `padding: 0 8px`, `gap: 4px`; заголовок `.plugin-header__title` — `padding-left: 8px` для выравнивания когда нет кнопки «Назад».
-- **Футер:** `.plugin-footer` — `padding: 8px 16px`, `justify-content: flex-end`, `gap: 8px`. Боковой padding совпадает с `fig-field` (16px).
-- **Токены FigUI3:** в CSS использовать `var(--spacer-N)`, `var(--figma-color-*)`, `var(--body-medium-fontSize)`, `var(--radius-*)` вместо хардкод px/hex. Fallback только через вторую часть `var()`.
-- **Сайдбар:** ряд `display: flex; flex-direction: row; min-height: 0`; основная колонка как выше; панель ~160px.
-- **Размеры из макета** ([Example в Figma](https://www.figma.com/design/m7hH17zn14IXaAkco4exaH/Example?node-id=1-908)): **XS** 260×176; **S** 300×210; **M** 360×210; **L** 640×250; **XL + панели** 960×418. Ориентиры — `examples/ui-window-sizes.json`; передать в **`figma.showUI(__html__, { width, height })`** (в `manifest.json` полей размера нет). В CSS корень — `width: 100%; height: 100%`.
-- **Брендинг:** `<div class="plugin-branding"><fig-button variant="link" onclick="window.open('https://banka-ui.dev','_blank')">banka-ui.dev</fig-button></div>` — после `.plugin-footer`. Используется `fig-button variant="link"` (нативный стиль ссылки Figma: `--figma-color-text-brand`, без фона). **Не стилизовать как обычный `<a>`** с кастомными цветами.
+## Корень и зоны
+
+- **`.plugin-root`:** колонка на весь iframe — `height: 100%`, `display: flex`, `flex-direction: column`, `min-height: 0`.
+- **`.plugin-body`:** `flex: 1`, `min-height: 0`, `overflow: auto`, **`padding: 4px 0`** (без лишнего горизонтального дубля с `fig-field`).
+- **Горизонталь 16px — один слой:** либо встроенный padding у `fig-field`, либо **`.plugin-inset`** (`var(--spacer-3)`). **Не складывать** «16px + 16px» на одном уровне.
+- **`.plugin-footer`:** `padding: var(--spacer-2) var(--spacer-3)` (8px 16px), `gap: var(--spacer-2)`, `justify-content: flex-end` для типовых действий.
+- **`fig-input-text` на всю ширину в вертикальном поле:** `fig-field:not([direction="horizontal"]) > fig-input-text { align-self: stretch; }`.
+- **`.plugin-stack`:** `flex-direction: column`, `gap: var(--spacer-1)` (4px). Для `[hidden]` на секции со stack: `display: none !important`, если flex перебивает `hidden`.
+
+## Размер окна и тема
+
+- Только в **`figma.showUI(__html__, { width, height, themeColors: true })`** — **не** в `manifest.json`. Рекомендуется **`themeColors: true`**, чтобы семантические CSS-переменные Figma совпадали с темой редактора.
+- Ориентиры: **`examples/ui-window-sizes.json`**, макет [Example](https://www.figma.com/design/m7hH17zn14IXaAkco4exaH/Example?node-id=1-908).
+- **Размер S (300×210):** если нужна **строка статуса** без обрезки по высоте — слегка увеличить **height** (например **~230–232px**), не расширяя ширину S.
+
+## Пустое состояние (нет выделения)
+
+- Пока нет выделения, основной текст («Выберите…») **не прижимать к верху** пустого поля: класс вроде **`.plugin-body--empty`** на теле + у колонки со стеком **`justify-content: center`** (и при необходимости `min-height` на заполнение области).
+- Основной текст — **`--figma-color-text`**, вторичные подписи — **`--figma-color-text-secondary`**, чтобы ссылка брендинга не казалась важнее основного сообщения.
+
+## Нижняя зона: статус и брендинг
+
+- **Порядок:** ссылка **`banka-ui.dev` — всегда последний** элемент у нижнего края окна (после футера с кнопками или вместо него, по макету).
+- **Строка статуса** (вторичная): **над** брендингом, по центру как брендинг. При **пустом** тексте — скрывать блок (`display: none` / `:empty` + правило), чтобы не отодвигать ссылку вверх пустой полосой.
+- У строки статуса задать **`line-height`** и **нижний padding** у контейнера над ссылкой (или у нижнего блока), чтобы **не обрезать выносные буквы** у нижней границы iframe.
+
+## Шапка и брендинг
+
+- **`.plugin-header`:** `padding: 0 8px`, высота 40px; `.plugin-header__title` — отступ слева при отсутствии «Назад».
+- **Брендинг:** `<div class="plugin-branding"><fig-button variant="link" …>banka-ui.dev</fig-button></div>` — нативный цвет ссылки (`--figma-color-text-brand`). Открытие URL — `window.open` / обработчик клика.
+
+## Прочее
+
+- **Токены:** `var(--spacer-*)`, `var(--figma-color-*)`, без хардкода hex там, где есть токен.
+- **Сайдбар:** см. прежние договорённости (ряд колонок, ~160px панели в XL).
+
+**Агент:** при изменении UI плагина сверяйся с этим файлом и с `.cursor/rules/figui3-plugin-ui.mdc`.

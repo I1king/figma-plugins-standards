@@ -1,15 +1,23 @@
 ---
-description: Единый UI плагинов Figma на FigUI3 — импорты, компоненты, события
-globs: "**/*.{tsx,ts,jsx,js,html,vue,svelte}"
+description: Единый UI плагинов Figma на FigUI3 — пакет, сборка, CDN, esbuild, компоненты
+globs: "**/*.{tsx,ts,jsx,js,html,vue,svelte,mjs,cjs}"
 alwaysApply: false
 ---
 
 # FigUI3 — обязательные правила UI
 
 - **Источник правды:** [@rogieking/figui3](https://github.com/rogie/figui3). Для примитивов (кнопки, поля, слайдеры, табы, оверлеи) **не** использовать `@create-figma-plugin/ui`, Material, MUI и самописные «похожие» контролы.
-- **Подключение один раз** в корне UI (bootstrap): `import "@rogieking/figui3/fig.css"` и динамический `import("@rogieking/figui3/fig.js")` до первого рендера (избежать tree-shaking регистрации кастомных элементов).
-- **Разметка:** кастомные элементы `fig-*` (`fig-button`, `fig-field`, `fig-input-text`, …). В React для них использовать атрибут `class`, не `className`.
-- **Строки свойств (property panel):** по умолчанию `fig-field direction="horizontal"` + `<label>` + один основной контрол; для чисел/ползунков явно задавать `min`/`max`/`step`/`units` по [PropKit-паттернам](https://github.com/rogie/figui3/tree/main/skills/propkit).
-- **События:** слушать `input` (непрерывно) и `change` (фиксация); данные — `event.detail` где предусмотрено API компонента.
-- **Тема:** не задавать произвольные hex для фона/текста; опираться на переменные из `fig.css` / `color-scheme` (см. README FigUI3).
-- **Песочница iframe / «fig.js конфликтует»:** не откатывать массово на нативные `<button>` без явного согласия пользователя и команды. Сначала проверить дублирование скрипта, bootstrap и бандл (см. [`docs/figui3-iframe-troubleshooting.md`](../../docs/figui3-iframe-troubleshooting.md)). Замена FigUI3 на «только CSS-переменные» — **исключение**, его нужно задокументировать в README плагина; это не то же самое, что соблюдение стандартов с `fig-*`.
+- **Зависимость:** в `package.json` — `@rogieking/figui3`. **Не** подключать стили и `fig.js` с **CDN** (`unpkg` и т.д.), если в манифесте часто стоит `networkAccess: { "allowedDomains": ["none"] }` — сеть в iframe недоступна, CDN не загрузится.
+- **Стили при инлайне в один HTML:** в пакете `fig.css` — это `@import` локальных файлов. В iframe плагина **относительные `@import` из одного инлайнового блока часто не подхватываются**. В сборке **инлайнить** содержимое `base.css` и `components.css` из пакета **в том же порядке, как в апстриме FigUI3** (как в `fig.css`), а не один «пустой» `fig.css` без разрешённых импортов.
+- **Скрипт `fig.js`:** динамический `import("@rogieking/figui3/fig.js")` **до** первого рендера. В **esbuild** при бандле UI включить **`ignoreAnnotations: true`**, иначе `fig.js` может считаться без side effects и **не попасть в бандл** — кастомные элементы не зарегистрируются.
+- **Vite/React:** по возможности повторять bootstrap из `examples/plugin-ui-react/src/main.tsx` (динамический import `fig.js` до `createRoot`).
+- **Разметка:** кастомные элементы `fig-*`. В React для них атрибут `class`, не `className`.
+- **Строка «лейбл + контроль»** (режимы вроде Image/Icon): `fig-field direction="horizontal"` + при необходимости `fig-segmented-control` с `sizing="equal"`.
+- **Кнопки на всю ширину:** атрибут **`full`** у `fig-button`, не ломать высоту произвольным CSS; высота по умолчанию согласована с системой (~`--spacer-4` в FigUI3).
+- **Строки свойств (property panel):** для чисел/ползунков явно `min`/`max`/`step`/`units` по [PropKit](https://github.com/rogie/figui3/tree/main/skills/propkit).
+- **События:** слушать `input` и `change`; данные — `event.detail` где предусмотрено API.
+- **Тема:** переменные из `fig.css` / `themeColors` в `figma.showUI` (см. shell-layout rule).
+- **Брендинг:** `fig-button variant="link"` для `banka-ui.dev`, не произвольная `<a>` с кастомными стилями.
+- **Песочница / откат на `<button>`:** см. [`docs/figui3-iframe-troubleshooting.md`](../../docs/figui3-iframe-troubleshooting.md). Не откатывать без согласия команды.
+
+**Агент:** при правках UI сверяйся с этим файлом и с `.cursor/rules/figma-plugin-shell-layout.mdc`.

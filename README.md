@@ -38,7 +38,7 @@
 
 1. Создать репозиторий из **шаблона** (рекомендуется: «Use this template» с этого репо) **или** скопировать в пустой проект папки `.cursor` и при желании `AGENTS.md`.
 2. Подключить `@rogieking/figui3` и повторить bootstrap из `examples/plugin-ui-react/src/main.tsx` (или ваниль из `examples/plugin-shell/app.js`).
-3. Размер окна: числа из **`examples/ui-window-sizes.json`** передать в **`figma.showUI(..., { width, height })`** в main; манифест — валидный `manifest.json` (см. `examples/manifest.example.json`), не подставлять туда `ui-window-sizes.json`.
+3. Размер окна: числа из **`examples/ui-window-sizes.json`** передать в **`figma.showUI(..., { width, height, themeColors: true })`** в main; манифест — валидный `manifest.json` (см. `examples/manifest.example.json`), не подставлять туда `ui-window-sizes.json`.
 4. Разрабатывать UI, опираясь на примеры и `.cursor/rules/`.
 
 ## Рефакторинг уже существующих плагинов
