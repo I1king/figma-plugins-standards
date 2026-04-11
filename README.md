@@ -28,7 +28,7 @@
 ## Что передать коллегам (чеклист)
 
 1. **Ссылка на этот репозиторий** (после публикации в GitHub/GitLab — см. ниже).
-2. **Коротко:** UI плагинов делаем на **FigUI3**; вложенные экраны — **стек** (примеры в `examples/`); размеры окна — из макета + `examples/ui-window-sizes.json` → в коде **`figma.showUI`**, см. [`docs/figma-manifest.md`](docs/figma-manifest.md).
+2. **Коротко:** UI плагинов делаем на **FigUI3**; вложенные экраны — **стек** (примеры в `examples/`); размеры окна (XS/S/M/L/XL) — из макета + `examples/ui-window-sizes.json` → в коде **`figma.showUI`**, см. [`docs/figma-manifest.md`](docs/figma-manifest.md).
 3. **В Cursor:** открыть **папку проекта**, где лежит скопированный **`.cursor/rules/`** (или клонировать репо и работать из него). Правила из настроек «Rules, Skills, Subagents» должны **совпадать** с файлами `.mdc` в проекте — так агент стабильно следует договорённостям.
 4. **Не разработчикам:** достаточно открыть проект в Cursor и описывать задачу в чате; при необходимости приложить `AGENTS.md` в другой ИИ — смысл тот же.
 5. **Макеты в Figma:** [Example — шаблоны размеров](https://www.figma.com/design/m7hH17zn14IXaAkco4exaH/Example?node-id=1-908); при необходимости — ещё ссылки в **`figma-links.local.md`** (см. `figma-links.local.md.example`).

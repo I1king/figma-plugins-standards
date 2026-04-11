@@ -1,14 +1,19 @@
 ---
-description: Оболочка окна плагина — размеры S/M/L, скролл, сайдбары, зоны
-globs: "**/*.{tsx,ts,jsx,js,css}"
+description: Оболочка окна плагина — размеры XS/S/M/L/XL, скролл, padding, брендинг
+globs: "**/*.{tsx,ts,jsx,js,css,html}"
 alwaysApply: false
 ---
 
 # Оболочка UI плагина (единая вёрстка)
 
-- **Колонка на весь iframe:** корневой контейнер `height: 100%`, `display: flex`, `flex-direction: column`, `min-height: 0` (иначе скролл ломается).
-- **Зоны:** (1) шапка при необходимости — `flex-shrink: 0`; (2) **основной скролл** — средняя область `flex: 1`, `min-height: 0`, `overflow: auto`; (3) опциональный футер с Primary/Secondary — `flex-shrink: 0`.
-- **Сайдбар:** ряд `display: flex; flex-direction: row; min-height: 0`; основная колонка как выше со скроллом; панель фиксированной ширины (`w-48` / `200–240px`) или `minmax` только если сознательно нужно.
-- **Размеры из команды макета** ([Example в Figma](https://www.figma.com/design/m7hH17zn14IXaAkco4exaH/Example?node-id=1-908), секция с шаблонами; при необходимости доп. ссылки — `figma-links.local.md`): **S** 252×164px; **M** 268×242px; **L** 640×242px; **L + боковые панели** 960×420px (панели по ~160px, центр ~608px). Ориентиры — в `examples/ui-window-sizes.json`; в **main** передать в **`figma.showUI(__html__, { width, height })`** (в `manifest.json` полей размера окна нет — см. [документацию Figma manifest](https://www.figma.com/plugin-docs/manifest/)). В вёрстке корень — `width: 100%; height: 100%` под iframe, не фиксировать px в проде, если окно меняется через API.
-- **Табы:** под `fig-tabs` оставлять отдельную полосу под заголовком; контент вкладки — внутри скроллируемой средней зоны.
-- **Не дублировать** в коде отступы «на глаз» для каждого экрана: вынести общие отступы секций в один класс-обёртку (например `.plugin-stack > * + *`).
+- **Колонка на весь iframe:** корневой `.plugin-root` — `height: 100%`, `display: flex`, `flex-direction: column`, `min-height: 0`.
+- **Зоны:** (1) `.plugin-header` — `flex-shrink: 0`, высота 40px; (2) `.plugin-body` — `flex: 1`, `min-height: 0`, `overflow: auto`; (3) `.plugin-footer` с Primary/Secondary — `flex-shrink: 0`; (4) `.plugin-branding` — ссылка `banka-ui.dev`.
+- **Padding: НЕ дублировать!** `.plugin-body` имеет **`padding: 4px 0`** (без горизонтального). Компоненты `fig-field` содержат встроенный `padding: 4px 16px`. Элементы вне `fig-field` (кнопки, текст, разделители) оборачивать в **`.plugin-inset`** (`padding-left/right: 16px`), чтобы контент выровнялся по одной линии. **Не добавлять** двойной горизонтальный padding.
+- **fig-input-text на всю ширину:** в вертикальном `fig-field` добавить `fig-field:not([direction="horizontal"]) > fig-input-text { align-self: stretch; }` — иначе поле ввода не растягивается.
+- **Вертикальный ритм:** `.plugin-stack` — `display: flex; flex-direction: column; gap: var(--spacer-1, 4px)`. Не использовать `margin-top` «на глаз».
+- **Шапка:** `.plugin-header` — `padding: 0 8px`, `gap: 4px`; заголовок `.plugin-header__title` — `padding-left: 8px` для выравнивания когда нет кнопки «Назад».
+- **Футер:** `.plugin-footer` — `padding: 8px 16px`, `justify-content: flex-end`, `gap: 8px`. Боковой padding совпадает с `fig-field` (16px).
+- **Токены FigUI3:** в CSS использовать `var(--spacer-N)`, `var(--figma-color-*)`, `var(--body-medium-fontSize)`, `var(--radius-*)` вместо хардкод px/hex. Fallback только через вторую часть `var()`.
+- **Сайдбар:** ряд `display: flex; flex-direction: row; min-height: 0`; основная колонка как выше; панель ~160px.
+- **Размеры из макета** ([Example в Figma](https://www.figma.com/design/m7hH17zn14IXaAkco4exaH/Example?node-id=1-908)): **XS** 260×176; **S** 300×210; **M** 360×210; **L** 640×250; **XL + панели** 960×418. Ориентиры — `examples/ui-window-sizes.json`; передать в **`figma.showUI(__html__, { width, height })`** (в `manifest.json` полей размера нет). В CSS корень — `width: 100%; height: 100%`.
+- **Брендинг:** `<div class="plugin-branding"><fig-button variant="link" onclick="window.open('https://banka-ui.dev','_blank')">banka-ui.dev</fig-button></div>` — после `.plugin-footer`. Используется `fig-button variant="link"` (нативный стиль ссылки Figma: `--figma-color-text-brand`, без фона). **Не стилизовать как обычный `<a>`** с кастомными цветами.

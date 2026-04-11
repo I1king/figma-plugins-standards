@@ -1,4 +1,4 @@
-/* Оболочка под iframe плагина: корень на весь размер окна (manifest). */
+/* Оболочка iframe плагина — нативный вид по FigUI3 токенам. */
 
 html,
 body {
@@ -14,10 +14,12 @@ body {
 }
 
 body {
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-family, system-ui, sans-serif);
+  font-size: var(--body-medium-fontSize, 0.6875rem);
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Сетка: шапка | скролл | футер */
+/* Корневая flex-колонка: шапка | скролл | футер | брендинг */
 .plugin-root {
   display: flex;
   flex-direction: column;
@@ -28,13 +30,14 @@ body {
   color: var(--figma-color-text, canvastext);
 }
 
+/* Шапка — 40px, 8px side padding (кнопка «назад» имеет свой padding) */
 .plugin-header {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--spacer-1, 4px);
   flex-shrink: 0;
-  min-height: 40px;
-  padding: 8px 8px 8px 4px;
+  height: 40px;
+  padding: 0 var(--spacer-2, 8px);
   border-bottom: 1px solid var(--figma-color-border, rgba(0, 0, 0, 0.1));
 }
 
@@ -44,59 +47,112 @@ body {
 
 .plugin-header__title {
   flex: 1;
-  font-weight: 600;
-  font-size: 11px;
-  line-height: 16px;
+  font-weight: var(--body-medium-strong-fontWeight, 550);
+  font-size: var(--body-medium-fontSize, 0.6875rem);
+  line-height: 1rem;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  padding-left: var(--spacer-2, 8px);
 }
 
+/*
+ * Основной скролл.
+ * Горизонтальный padding = 0: fig-field имеет встроенный padding 4px 16px,
+ * а standalone-элементам даём .plugin-inset (16px по бокам).
+ */
 .plugin-body {
   flex: 1;
   min-height: 0;
   overflow: auto;
-  padding: 8px;
+  padding: var(--spacer-1, 4px) 0;
 }
 
+/*
+ * fig-input-text / fig-input-number в вертикальном fig-field
+ * не растягиваются (align-items: start). Ниже — исправление.
+ */
+fig-field:not([direction="horizontal"]) > fig-input-text,
+fig-field:not([direction="horizontal"]) > fig-input-number {
+  align-self: stretch;
+}
+
+/* Отступ 16px для элементов вне fig-field (кнопки, текст, разделители). */
+.plugin-inset {
+  padding-left: var(--spacer-3, 16px);
+  padding-right: var(--spacer-3, 16px);
+}
+
+/* Вертикальный ритм секции — 4px между строками (как ряды properties). */
+.plugin-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacer-1, 4px);
+}
+
+.plugin-stack[hidden] {
+  display: none !important;
+}
+
+/* Футер с кнопками Primary / Secondary */
 .plugin-footer {
   flex-shrink: 0;
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
-  padding: 8px;
+  gap: var(--spacer-2, 8px);
+  padding: var(--spacer-2, 8px) var(--spacer-3, 16px);
   border-top: 1px solid var(--figma-color-border, rgba(0, 0, 0, 0.1));
 }
 
-.plugin-stack > * + * {
-  margin-top: 12px;
+/* Брендинг-ссылка внизу окна: fig-button variant="link" — нативный стиль Figma. */
+.plugin-branding {
+  flex-shrink: 0;
+  text-align: center;
+  padding: var(--spacer-1, 4px) var(--spacer-2, 8px);
 }
 
-/* Для локального превью без Figma: ориентиры из макета (manifest). */
-.dev-preview--s {
-  width: 252px;
-  height: 164px;
+/* Для локального превью без Figma: ориентиры из макета Example. */
+.dev-preview--xs {
+  width: 260px;
+  height: 176px;
   margin: 16px auto;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  border-radius: var(--radius-large, 13px);
+  overflow: hidden;
+}
+
+.dev-preview--s {
+  width: 300px;
+  height: 210px;
+  margin: 16px auto;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  border-radius: var(--radius-large, 13px);
+  overflow: hidden;
 }
 
 .dev-preview--m {
-  width: 268px;
-  height: 242px;
+  width: 360px;
+  height: 210px;
   margin: 16px auto;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  border-radius: var(--radius-large, 13px);
+  overflow: hidden;
 }
 
 .dev-preview--l {
   width: 640px;
-  height: 242px;
+  height: 250px;
   margin: 16px auto;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  border-radius: var(--radius-large, 13px);
+  overflow: hidden;
 }
 
 .dev-preview--xl {
   width: 960px;
-  height: 420px;
+  height: 418px;
   margin: 16px auto;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  border-radius: var(--radius-large, 13px);
+  overflow: hidden;
 }

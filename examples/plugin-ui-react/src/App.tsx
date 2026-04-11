@@ -55,7 +55,7 @@ export default function App() {
         <span className="plugin-header__title">{title}</span>
       </header>
 
-      <main className="plugin-body plugin-stack">
+      <main className="plugin-body">
         {top.id === "home" && (
           <Home onOpenDetail={() => push({ id: "detail", title: "Детали" })} />
         )}
@@ -77,63 +77,76 @@ export default function App() {
           Готово
         </fig-button>
       </footer>
+
+      <div className="plugin-branding">
+        <fig-button
+          variant="link"
+          onClick={() => window.open("https://banka-ui.dev", "_blank")}
+        >
+          banka-ui.dev
+        </fig-button>
+      </div>
     </div>
   );
 }
 
 function Home({ onOpenDetail }: { onOpenDetail: () => void }) {
   return (
-    <>
+    <section className="plugin-stack">
       <fig-field>
         <label>Пример поля</label>
         <fig-input-text placeholder="Введите текст…" />
       </fig-field>
-      <fig-button variant="primary" type="button" onClick={onOpenDetail}>
-        Открыть детали
-      </fig-button>
-    </>
+      <div className="plugin-inset">
+        <fig-button variant="primary" type="button" onClick={onOpenDetail}>
+          Открыть детали
+        </fig-button>
+      </div>
+    </section>
   );
 }
 
 function Detail({ onOpenSettings }: { onOpenSettings: () => void }) {
   return (
-    <>
+    <section className="plugin-stack">
       <fig-field direction="horizontal">
         <label>Параметр</label>
         <fig-slider min="0" max="100" value="50" text="true" units="%" />
       </fig-field>
       <p
+        className="plugin-inset"
         style={{
           margin: 0,
-          fontSize: 11,
-          color: "var(--figma-color-text-secondary, #888)",
+          color: "var(--figma-color-text-secondary)",
         }}
       >
         Второй уровень стека. Ниже — переход на третий.
       </p>
-      <fig-button variant="primary" type="button" onClick={onOpenSettings}>
-        Настройки
-      </fig-button>
-    </>
+      <div className="plugin-inset">
+        <fig-button variant="primary" type="button" onClick={onOpenSettings}>
+          Настройки
+        </fig-button>
+      </div>
+    </section>
   );
 }
 
 function Settings() {
   return (
-    <>
+    <section className="plugin-stack">
       <fig-field direction="horizontal">
         <label>Доп. опция</label>
         <fig-switch>Включить превью</fig-switch>
       </fig-field>
       <p
+        className="plugin-inset"
         style={{
           margin: 0,
-          fontSize: 11,
-          color: "var(--figma-color-text-secondary, #888)",
+          color: "var(--figma-color-text-secondary)",
         }}
       >
         Третий уровень: дважды «Назад» вернёт на главную через «Детали».
       </p>
-    </>
+    </section>
   );
 }

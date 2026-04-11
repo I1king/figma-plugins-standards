@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="./plugin-shell.css" />
   </head>
   <body>
-    <!-- В превью добавьте к .plugin-root класс dev-preview--m | --l | --xl | --s -->
+    <!-- В превью добавьте к .plugin-root класс dev-preview--xs | --s | --m | --l | --xl -->
     <div class="plugin-root dev-preview--m">
       <header class="plugin-header">
         <fig-button
@@ -27,32 +27,36 @@
         <span class="plugin-header__title" id="title">Главная</span>
       </header>
 
-      <main class="plugin-body plugin-stack" id="scroll">
-        <section id="view-home">
+      <main class="plugin-body">
+        <section class="plugin-stack" id="view-home">
           <fig-field>
             <label>Пример поля</label>
             <fig-input-text placeholder="Введите текст…"></fig-input-text>
           </fig-field>
-          <fig-button id="btn-open-detail" variant="primary" type="button">Открыть детали</fig-button>
+          <div class="plugin-inset">
+            <fig-button id="btn-open-detail" variant="primary" type="button">Открыть детали</fig-button>
+          </div>
         </section>
 
-        <section id="view-detail" hidden>
+        <section class="plugin-stack" id="view-detail" hidden>
           <fig-field direction="horizontal">
             <label>Параметр</label>
             <fig-slider min="0" max="100" value="50" text="true" units="%"></fig-slider>
           </fig-field>
-          <p style="margin: 0; font-size: 11px; color: var(--figma-color-text-secondary, #888)">
+          <p class="plugin-inset" style="margin: 0; color: var(--figma-color-text-secondary)">
             Второй уровень стека. Ниже — переход на третий.
           </p>
-          <fig-button id="btn-open-settings" variant="primary" type="button">Настройки</fig-button>
+          <div class="plugin-inset">
+            <fig-button id="btn-open-settings" variant="primary" type="button">Настройки</fig-button>
+          </div>
         </section>
 
-        <section id="view-settings" hidden>
+        <section class="plugin-stack" id="view-settings" hidden>
           <fig-field direction="horizontal">
             <label>Доп. опция</label>
             <fig-switch>Включить превью</fig-switch>
           </fig-field>
-          <p style="margin: 0; font-size: 11px; color: var(--figma-color-text-secondary, #888)">
+          <p class="plugin-inset" style="margin: 0; color: var(--figma-color-text-secondary)">
             Третий уровень: дважды «Назад» вернёт на главную через «Детали».
           </p>
         </section>
@@ -62,6 +66,10 @@
         <fig-button variant="secondary" type="button">Отмена</fig-button>
         <fig-button variant="primary" type="button">Готово</fig-button>
       </footer>
+
+      <div class="plugin-branding">
+        <fig-button variant="link" onclick="window.open('https://banka-ui.dev','_blank')">banka-ui.dev</fig-button>
+      </div>
     </div>
 
     <script type="module" src="./app.js"></script>

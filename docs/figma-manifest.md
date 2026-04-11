@@ -14,12 +14,12 @@
 В манифесте **нет** полей `width` / `height` у UI — размер окна задаётся **в коде main** при вызове:
 
 ```ts
-figma.showUI(__html__, { width: 268, height: 242 })
+figma.showUI(__html__, { width: 360, height: 210 })
 ```
 
 (или эквивалент в вашем бандлере).
 
-## Откуда брать числа S / M / L
+## Откуда брать числа XS / S / M / L / XL
 
 Ориентиры в пикселях — в **`examples/ui-window-sizes.json`** (под макет Example в Figma). Их передают **во второй аргумент `figma.showUI`**, а не в `manifest.json`.
 
