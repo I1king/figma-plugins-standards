@@ -12,12 +12,12 @@ alwaysApply: false
 - **Скрипт `fig.js`:** динамический `import("@rogieking/figui3/fig.js")` **до** первого рендера. В **esbuild** при бандле UI включить **`ignoreAnnotations: true`**, иначе `fig.js` может считаться без side effects и **не попасть в бандл** — кастомные элементы не зарегистрируются.
 - **Vite/React:** по возможности повторять bootstrap из `examples/plugin-ui-react/src/main.tsx` (динамический import `fig.js` до `createRoot`).
 - **Разметка:** кастомные элементы `fig-*`. В React для них атрибут `class`, не `className`.
-- **Строка «лейбл + контроль»** (режимы вроде Image/Icon): `fig-field direction="horizontal"` + при необходимости `fig-segmented-control` с `sizing="equal"`.
+- **Лейбл и секции:** лейбл **над** контролом, секции, без ALL CAPS, цвет подписей — см. **`.cursor/rules/figma-plugin-labels-sections.mdc`**. Режимы (сегменты): вертикальный `fig-field` — `<label>`, затем `fig-segmented-control` с `sizing="equal"` под ним, без `direction="horizontal"` по умолчанию команды.
 - **Кнопки на всю ширину:** атрибут **`full`** у `fig-button`, не ломать высоту произвольным CSS; высота по умолчанию согласована с системой (~`--spacer-4` в FigUI3).
 - **Строки свойств (property panel):** для чисел/ползунков явно `min`/`max`/`step`/`units` по [PropKit](https://github.com/rogie/figui3/tree/main/skills/propkit).
 - **События:** слушать `input` и `change`; данные — `event.detail` где предусмотрено API.
 - **Тема:** переменные из `fig.css` / `themeColors` в `figma.showUI` (см. shell-layout rule).
-- **Брендинг:** `fig-button variant="link"` для `banka-ui.dev`, не произвольная `<a>` с кастомными стилями.
+- **Брендинг:** серая нижняя ссылка и отступы — см. **`.cursor/rules/figma-plugin-shell-layout.mdc`** и **`.cursor/rules/figma-plugin-labels-sections.mdc`** (не обязательно `fig-button variant="link"`).
 - **Песочница / откат на `<button>`:** см. [`docs/figui3-iframe-troubleshooting.md`](../../docs/figui3-iframe-troubleshooting.md). Не откатывать без согласия команды.
 
-**Агент:** при правках UI сверяйся с этим файлом и с `.cursor/rules/figma-plugin-shell-layout.mdc`.
+**Агент:** при правках UI сверяйся с этим файлом, с `.cursor/rules/figma-plugin-shell-layout.mdc` и с `.cursor/rules/figma-plugin-labels-sections.mdc`.

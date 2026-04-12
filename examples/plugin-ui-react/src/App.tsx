@@ -79,12 +79,13 @@ export default function App() {
       </footer>
 
       <div className="plugin-branding">
-        <fig-button
-          variant="link"
+        <button
+          type="button"
+          className="plugin-branding__link"
           onClick={() => window.open("https://banka-ui.dev", "_blank")}
         >
           banka-ui.dev
-        </fig-button>
+        </button>
       </div>
     </div>
   );
@@ -93,6 +94,7 @@ export default function App() {
 function Home({ onOpenDetail }: { onOpenDetail: () => void }) {
   return (
     <section className="plugin-stack">
+      <p className="plugin-section-title">Пример секции</p>
       <fig-field>
         <label>Пример поля</label>
         <fig-input-text placeholder="Введите текст…" />
@@ -109,7 +111,7 @@ function Home({ onOpenDetail }: { onOpenDetail: () => void }) {
 function Detail({ onOpenSettings }: { onOpenSettings: () => void }) {
   return (
     <section className="plugin-stack">
-      <fig-field direction="horizontal">
+      <fig-field>
         <label>Параметр</label>
         <fig-slider min="0" max="100" value="50" text="true" units="%" />
       </fig-field>
@@ -134,7 +136,7 @@ function Detail({ onOpenSettings }: { onOpenSettings: () => void }) {
 function Settings() {
   return (
     <section className="plugin-stack">
-      <fig-field direction="horizontal">
+      <fig-field>
         <label>Доп. опция</label>
         <fig-switch>Включить превью</fig-switch>
       </fig-field>

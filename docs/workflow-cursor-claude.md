@@ -12,7 +12,8 @@
 |--------------|------|
 | **`AGENTS.md`** | Короткий текстовый конституционный свод: FigUI3, ссылки на макеты, навигация, иконки. Удобно **вставлять в Claude** целиком. |
 | **`.cursor/rules/figui3-plugin-ui.mdc`** | Правила: только FigUI3, bootstrap `fig.css`/`fig.js`, `fig-*`, события, тема. |
-| **`.cursor/rules/figma-plugin-shell-layout.mdc`** | Оболочка окна: flex, скролл, размеры S/M/L из макетов. |
+| **`.cursor/rules/figma-plugin-shell-layout.mdc`** | Оболочка окна: flex, скролл, размеры, статус и брендинг внизу. |
+| **`.cursor/rules/figma-plugin-labels-sections.mdc`** | Лейблы над контролами, секции, типографика, серая ссылка брендинга. |
 | **`.cursor/rules/figma-plugin-navigation.mdc`** | Стек экранов, назад, табы vs вложенность. |
 | **`.cursor/rules/figma-plugin-icons.mdc`** | Иконки: SVG, `currentColor`, `aria-label`. |
 | **`.cursor/rules/figma-plugin-agent-safety.mdc`** | **`alwaysApply: true`** — не переписывать чужой `manifest.json` и зависимости при «применении стандартов». |
@@ -88,18 +89,19 @@ UI плагинов Figma только на библиотеке FigUI3 (@rogiek
 
 1. **`AGENTS.md`** из репозитория-эталона (или из своего плагина, если уже скопировали).
 
-Рекомендуемо добавить **все четыре** `.mdc` (можно переименовать в `.md` при загрузке, если интерфейс не принимает `.mdc`):
+Рекомендуемо добавить **все** основные `.mdc` из `.cursor/rules/` (можно переименовать в `.md` при загрузке, если интерфейс не принимает `.mdc`):
 
 2. `figui3-plugin-ui.mdc`  
 3. `figma-plugin-shell-layout.mdc`  
-4. `figma-plugin-navigation.mdc`  
-5. `figma-plugin-icons.mdc`  
+4. `figma-plugin-labels-sections.mdc`  
+5. `figma-plugin-navigation.mdc`  
+6. `figma-plugin-icons.mdc`  
 
 Опционально для обсуждения кода:
 
-6. Фрагменты кода плагина: `manifest.json` (валидный по [доке Figma](https://www.figma.com/plugin-docs/manifest/)), main с `figma.showUI`, главный файл UI (`ui.tsx` / `index.html`). Размеры окна — не из произвольного JSON; см. `docs/figma-manifest.md`.
+7. Фрагменты кода плагина: `manifest.json` (валидный по [доке Figma](https://www.figma.com/plugin-docs/manifest/)), main с `figma.showUI`, главный файл UI (`ui.tsx` / `index.html`). Размеры окна — не из произвольного JSON; см. `docs/figma-manifest.md`.
 
-**Если лимит на количество файлов:** соберите один файл **`team-rules-bundle.md`** — склейте вручную содержимое `AGENTS.md` и четырёх `.mdc` (без YAML-шапок `.mdc` или с ними — не критично) и загрузите **одним** документом.
+**Если лимит на количество файлов:** соберите один файл **`team-rules-bundle.md`** — склейте вручную содержимое `AGENTS.md` и нужных `.mdc` (без YAML-шапок `.mdc` или с ними — не критично) и загрузите **одним** документом.
 
 ### Шаг D. Как писать в чате проекта
 
@@ -121,7 +123,7 @@ UI плагинов Figma только на библиотеке FigUI3 (@rogiek
 
 ## 5. Чеклист для репозитория плагина (и Cursor, и Claude)
 
-- [ ] В **корне** репозитория лежат **`.cursor/rules/`** (все четыре `.mdc`) и желательно **`AGENTS.md`**.
+- [ ] В **корне** репозитория лежат **`.cursor/rules/`** (все актуальные `.mdc`, включая `figma-plugin-labels-sections.mdc`) и желательно **`AGENTS.md`**.
 - [ ] В Cursor открыта **именно эта папка** (File → Open Folder → корень репо).
 - [ ] В Claude создан Project с **Instructions** + загруженными **AGENTS + правилами** (или bundle).
 

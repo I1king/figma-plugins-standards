@@ -35,11 +35,12 @@ alwaysApply: false
 ## Шапка и брендинг
 
 - **`.plugin-header`:** `padding: 0 8px`, высота 40px; `.plugin-header__title` — отступ слева при отсутствии «Назад».
-- **Брендинг:** `<div class="plugin-branding"><fig-button variant="link" …>banka-ui.dev</fig-button></div>` — нативный цвет ссылки (`--figma-color-text-brand`). Открытие URL — `window.open` / обработчик клика.
+- **Брендинг `banka-ui.dev`:** договорённость команды — **серый** текст (`--figma-color-text-tertiary`, hover — `--figma-color-text-secondary`), не синий `variant="link"` как у обычных ссылок в DS. Реализация: **`<button type="button" class="plugin-branding__link">`** или эквивалент с теми же токенами; открытие — `window.open('https://banka-ui.dev', '_blank')`.
+- **Отступы блока брендинга:** **`padding: 24px 8px 8px`** — сверху **24px** (`var(--spacer-4)`), снизу **8px** (`var(--spacer-2)`), по горизонтали **8px**.
 
 ## Прочее
 
 - **Токены:** `var(--spacer-*)`, `var(--figma-color-*)`, без хардкода hex там, где есть токен.
 - **Сайдбар:** см. прежние договорённости (ряд колонок, ~160px панели в XL).
 
-**Агент:** при изменении UI плагина сверяйся с этим файлом и с `.cursor/rules/figui3-plugin-ui.mdc`.
+**Агент:** при изменении UI плагина сверяйся с этим файлом, с `.cursor/rules/figui3-plugin-ui.mdc` и с `.cursor/rules/figma-plugin-labels-sections.mdc`.

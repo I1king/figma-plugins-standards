@@ -29,6 +29,7 @@
 
       <main class="plugin-body">
         <section class="plugin-stack" id="view-home">
+          <p class="plugin-section-title">Пример секции</p>
           <fig-field>
             <label>Пример поля</label>
             <fig-input-text placeholder="Введите текст…"></fig-input-text>
@@ -39,7 +40,7 @@
         </section>
 
         <section class="plugin-stack" id="view-detail" hidden>
-          <fig-field direction="horizontal">
+          <fig-field>
             <label>Параметр</label>
             <fig-slider min="0" max="100" value="50" text="true" units="%"></fig-slider>
           </fig-field>
@@ -52,7 +53,7 @@
         </section>
 
         <section class="plugin-stack" id="view-settings" hidden>
-          <fig-field direction="horizontal">
+          <fig-field>
             <label>Доп. опция</label>
             <fig-switch>Включить превью</fig-switch>
           </fig-field>
@@ -68,7 +69,7 @@
       </footer>
 
       <div class="plugin-branding">
-        <fig-button variant="link" onclick="window.open('https://banka-ui.dev','_blank')">banka-ui.dev</fig-button>
+        <button type="button" class="plugin-branding__link" onclick="window.open('https://banka-ui.dev','_blank')">banka-ui.dev</button>
       </div>
     </div>
 

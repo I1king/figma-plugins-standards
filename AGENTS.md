@@ -17,4 +17,4 @@
 
 ---
 
-**Агенты (Cursor и др.):** при доработке UI плагина **сверяйся** с этим файлом и с правилами **`.cursor/rules/figui3-plugin-ui.mdc`** (FigUI3, сборка, без CDN при `networkAccess: none`, esbuild `ignoreAnnotations`) и **`.cursor/rules/figma-plugin-shell-layout.mdc`** (оболочка, пустое состояние, статус+брендинг внизу, `themeColors`). **Не** подменять `manifest.json` целиком; **не** менять `package.json`/`main` без явной задачи; чисто UI — не трогать логику `postMessage` и экспорта.
+**Агенты (Cursor и др.):** при доработке UI плагина **сверяйся** с этим файлом и с правилами **`.cursor/rules/figui3-plugin-ui.mdc`**, **`.cursor/rules/figma-plugin-shell-layout.mdc`**, **`.cursor/rules/figma-plugin-labels-sections.mdc`** (лейблы над контролами, секции, без ALL CAPS, серая нижняя ссылка `banka-ui.dev` с отступами 24/8). **Не** подменять `manifest.json` целиком; **не** менять `package.json`/`main` без явной задачи; чисто UI — не трогать логику `postMessage` и экспорта.
